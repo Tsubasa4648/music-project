@@ -1,0 +1,369 @@
+/* Global Styles */
+:root {
+    --bg-color: #000000;
+    /* Pure Black */
+    --text-color: #ffffff;
+    --accent-color: #ffffff;
+    --tiktok-color: #ff0050;
+    /* TikTok Red/Pink */
+    --tiktok-color-2: #00f2ea;
+    /* TikTok Cyan usually split */
+    --instagram-color: #E1306C;
+    --twitter-color: #1DA1F2;
+    /* Old Twitter Blue, or generic X black/white, but glow needs color */
+    --facebook-color: #1877F2;
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Noto Sans JP', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+nav a:hover {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.header-sns {
+    display: flex;
+    gap: 15px;
+}
+
+.header-sns i {
+    font-size: 1.2rem;
+}
+
+/* Hero Section */
+#hero {
+    height: 100vh;
+    width: 100%;
+    background-image: url('hero-bg.jpg');
+    /* Updated to new user image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    /* Increased opacity for better readability */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 0 20px;
+    animation: fadeIn 2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#hero h1 {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    opacity: 0.9;
+}
+
+/* Hero SNS and CTA */
+.hero-sns-cta {
+    margin-top: 50px;
+}
+
+.hero-sns-cta p {
+    font-family: var(--font-heading);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.sns-icons.large {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.sns-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80px;
+    /* padding: 15px; */
+    color: var(--text-color);
+    transition: transform 0.3s, text-shadow 0.3s;
+}
+
+.sns-link i {
+    font-size: 3rem;
+    margin-bottom: 5px;
+    transition: filter 0.3s, transform 0.3s;
+}
+
+.sns-link span {
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0;
+    /* Hide label initially for cleaner look, show on hover or keep visible? Let's keep visible for clarity as requested "prominent" */
+    opacity: 0.7;
+    margin-top: 5px;
+    transition: opacity 0.3s;
+}
+
+.sns-link:hover span {
+    opacity: 1;
+}
+
+.sns-link:hover {
+    transform: translateY(-5px);
+}
+
+/* Specific Glow Effects */
+.sns-link.tiktok:hover i {
+    filter: drop-shadow(0 0 10px var(--tiktok-color));
+}
+
+.sns-link.instagram:hover i {
+    filter: drop-shadow(0 0 10px var(--instagram-color));
+}
+
+.sns-link.twitter:hover i {
+    filter: drop-shadow(0 0 10px var(--twitter-color));
+}
+
+.sns-link.facebook:hover i {
+    filter: drop-shadow(0 0 10px var(--facebook-color));
+}
+
+/* Sections General */
+section {
+    padding: 80px 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 50px;
+    letter-spacing: 3px;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--text-color);
+    margin: 10px auto 0;
+}
+
+/* Updates Section */
+#updates {
+    background-color: #050505;
+    /* Slightly lighter than pure black to distinguish boundaries if needed, or stick to black */
+    background-color: var(--bg-color);
+    /* Stick to pure black as requested */
+}
+
+.update-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    /* Mobile first */
+}
+
+@media (min-width: 768px) {
+    .update-item {
+        flex-direction: row;
+        align-items: baseline;
+    }
+}
+
+.update-date {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    min-width: 120px;
+    color: #888;
+}
+
+.update-content h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+.update-content p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #bbb;
+}
+
+/* About Section */
+#about {
+    text-align: center;
+}
+
+.about-content p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    line-height: 2;
+}
+
+/* Footer */
+footer {
+    padding: 50px 20px;
+    text-align: center;
+    background: linear-gradient(to top, rgba(20, 20, 20, 1), var(--bg-color));
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-sns {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-sns i {
+    font-size: 1.5rem;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.footer-sns i:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.copyright {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #hero h1 {
+        font-size: 3rem;
+    }
+
+    header {
+        padding: 15px 20px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .header-sns {
+        display: none;
+        /* Hide header small icons on mobile to avoid clutter, focus on Hero CTA */
+    }
+
+    .sns-icons.large {
+        gap: 15px;
+    }
+
+    .sns-link {
+        width: 60px;
+    }
+
+    .sns-link i {
+        font-size: 2.5rem;
+    }
+}
